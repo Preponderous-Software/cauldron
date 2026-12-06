@@ -57,7 +57,8 @@ cmake --build build-web
 ```
 
 `web/smoke/smoke.cjs` plays the whole potion book in headless Chromium, on a desktop and on an iPhone 13 profile,
-through the page's own buttons, keys and jar taps (`npm ci` in `web/smoke/` first):
+through the page's own buttons, keys and jar taps (`npm ci` in `web/smoke/` first). It runs on Strata's web kit smoke
+harness, vendored in `web/strata-kit/smoke/` through `web/strata-kit/SOURCES`; `smoke.cjs` keeps only Cauldron's own checks:
 
 ```sh
 node web/smoke/smoke.cjs http://127.0.0.1:8080/ smoke-out/desktop
