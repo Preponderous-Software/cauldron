@@ -131,15 +131,23 @@ const { startSmoke } = require('../strata-kit/smoke/service.cjs');
 
   // ---- recipe 1, right: the first spoonful by tapping its jar in the cottage.
   // The view eases as the verdict goes (on a phone it reframes the cottage):
-  // wait until the jar holds still on screen before tapping it.
+  // wait until the jar holds still on screen before tapping it. The game moves
+  // the view once per drawn frame (requestAnimationFrame), and a slow software
+  // renderer can draw less than one frame in a quarter second, so a fixed wait
+  // between looks can see a moving jar as still. Look once per drawn frame
+  // instead, and call it still after three frames in a row leave it in place.
   const jarNow = async () => (JSON.parse(await page.evaluate(() => window.cauldron.ingredients())))[1].jar;
+  const nextFrame = () => page.evaluate(() => new Promise((done) => {
+    const t = setTimeout(done, 5000);
+    requestAnimationFrame(() => requestAnimationFrame(() => { clearTimeout(t); done(); }));
+  }));
   let jar = await jarNow();
-  for (let k = 0; k < 40; k++) {
-    await page.waitForTimeout(250);
+  const settleBy = Date.now() + 30000;
+  for (let still = 0; still < 3 && Date.now() < settleBy;) {
+    await nextFrame();
     const again = await jarNow();
-    const still = Math.abs(again[0] - jar[0]) < 0.001 && Math.abs(again[1] - jar[1]) < 0.001;
+    still = Math.abs(again[0] - jar[0]) < 0.001 && Math.abs(again[1] - jar[1]) < 0.001 ? still + 1 : 0;
     jar = again;
-    if (still) break;
   }
   const box = await page.locator('#canvas').boundingBox();
   if (!(jar[0] > 0 && jar[0] < 1 && jar[1] > 0 && jar[1] < 1)) await fail('the Glow Mushroom jar is off screen: ' + jar);
