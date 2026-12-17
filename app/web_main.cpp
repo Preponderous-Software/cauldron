@@ -108,7 +108,8 @@ EMSCRIPTEN_KEEPALIVE void cauldron_resize(double w, double h) {
     if (g && w >= 1 && h >= 1) g->engine->resize(static_cast<int32_t>(w), static_cast<int32_t>(h));
 }
 
-// The shelf, for the page's buttons: [{"name","blurb","color":[r,g,b]}...] (linear RGB).
+// The shelf, for the page's buttons: [{"name","blurb","color":[r,g,b],"jar":[x,y]}...]
+// (linear RGB; the jar's place on the canvas, 0..1, for the smoke test).
 EMSCRIPTEN_KEEPALIVE const char* cauldron_ingredients() {
     if (!g) return "[]";
     std::string o = "[";

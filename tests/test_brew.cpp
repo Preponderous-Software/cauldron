@@ -24,7 +24,7 @@ static void recipesAreSound() {
         CHECK(r.result && *r.result);
     }
     CHECK(riddleSeen);
-    // Recipes get longer, never shorter, from the first to the last.
+    // The last recipe is at least as long as the first (those between may dip).
     CHECK(recipes().front().steps.size() <= recipes().back().steps.size());
     // The last riddle begins the way the first recipe began.
     CHECK(recipes().back().steps.front() == recipes().front().steps.front());
