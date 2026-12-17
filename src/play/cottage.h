@@ -24,7 +24,7 @@ public:
     // Advances the animations by dt seconds and draws a frame.
     void frame(double dt);
 
-    // The player's actions. Each returns false when it does nothing now.
+    // The player's actions. Those that return a bool return false when they do nothing now.
     bool add(Ingredient i);
     bool stir();
     bool pourOut();
