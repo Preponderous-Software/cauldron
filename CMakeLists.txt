@@ -54,7 +54,7 @@ if(CAULDRON_BUILD_TESTS)
 endif()
 
 # ---------------------------------------------------------------- the game on Strata
-# Strata is fetched at CAULDRON_STRATA_REF (the v0.7.0 tag), or taken from a
+# Strata is fetched at CAULDRON_STRATA_REF (the v0.14.0 tag), or taken from a
 # local checkout with -DFETCHCONTENT_SOURCE_DIR_STRATA=<path>.
 # emcmake cmake -S . -B build-web -DCAULDRON_WEB=ON: the page is
 # cauldron.html + .js + .wasm.

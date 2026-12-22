@@ -48,7 +48,7 @@ cmake -S . -B build && cmake --build build && ctest --test-dir build
 ```
 
 The browser game (`src/play/cottage.*`, `app/web_main.cpp`, `web/shell.html`) needs emsdk 6.0.11 and CMake 3.24 or
-newer; Strata v0.7.0 is fetched at its pinned commit:
+newer; Strata v0.14.0 is fetched at its pinned commit:
 
 ```sh
 emcmake cmake -S . -B build-web -DCAULDRON_WEB=ON
