@@ -56,7 +56,7 @@ constexpr int kOutcomeCount = 11;
 
 // The mischief an ingredient makes when it is one too many.
 Outcome mischief(Ingredient i);
-// A short name for an outcome ("A frog!") and a line about it.
+// A short title for an outcome ("Ribbit! A frog!").
 const char* outcomeTitle(Outcome o);
 
 // How a finished potion shows off.

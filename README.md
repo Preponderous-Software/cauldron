@@ -17,7 +17,7 @@ The brew changes colour, bubbles and steams as it goes in.
   hiccups; Moon Water floats it off its fire; Star Sugar rains sprinkles from the ceiling; Spider Silk blows a giant
   bubble that goes *boing*. Too little of something fizzles; the right things in a muddled order make a big burp.
   Pour it out and try again: there's no hurry and no losing.
-- Eight recipes, getting longer. The last three are riddles: the card gives clues, not ingredients
+- Eight recipes, from two spoonfuls up to five. The last three are riddles: the card gives clues, not ingredients
   ("Then the seeds of a jack-o'-lantern, once for each corner of a triangle"). After two wrong tries a riddle offers
   to show its answer.
 - Stars for each potion (three when it is right first time), and a finished potion book at the end.
@@ -35,7 +35,7 @@ The witchcraft here is storybook make-believe: a cottage, a cat asleep on the sh
 |---|---|---|
 | Add an ingredient | click its jar in the cottage, its button on the shelf below, or keys `1`–`8` | tap its jar or its button |
 | Stir | **Stir!**, `S` or `Space` | **Stir!** |
-| Pour out | **Pour out**, `P` | **Pour out** |
+| Pour out | **Pour out**, `P` or `Backspace` (after a mishap, `Enter` too) | **Pour out** |
 | Next recipe | **Next recipe**, `Enter` | **Next recipe** |
 | Sound | the note button, `M` | the note button |
 

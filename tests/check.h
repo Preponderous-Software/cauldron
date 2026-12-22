@@ -1,5 +1,6 @@
 // A minimal test harness: CHECK records a failure and keeps going, and main()
-// returns the failure count, so ctest reports every broken expectation at once.
+// prints the counts and returns 1 if anything failed (0 if not), so ctest
+// reports every broken expectation at once.
 #pragma once
 
 #include <cstdio>
