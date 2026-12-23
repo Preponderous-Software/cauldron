@@ -44,7 +44,7 @@ cauldron_warnings(cauldron_sim)
 
 if(CAULDRON_BUILD_TESTS)
   enable_testing()
-  foreach(t brew)
+  foreach(t brew milestones)
     add_executable(test_${t} tests/test_${t}.cpp)
     target_link_libraries(test_${t} PRIVATE cauldron_sim)
     target_include_directories(test_${t} PRIVATE tests)
