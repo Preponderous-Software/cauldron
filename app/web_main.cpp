@@ -6,14 +6,25 @@
 #include <memory>
 #include <string>
 
+#include <emscripten/em_js.h>
 #include <emscripten/emscripten.h>
 #include <emscripten/html5.h>
 
 #include "play/cottage.h"
 #include "sim/brew.h"
+#include "sim/milestones.h"
 #include "strata/strata.hpp"
 
 using namespace cauldron;
+
+// Tells the arcade's page how far the player got (milestones.h). Nothing
+// listens anywhere else, and it never reaches into the game.
+EM_JS(void, arcadeReached, (const char* id), {
+    try {
+        window.dispatchEvent(new CustomEvent("arcade:reached", {detail: UTF8ToString(id)}));
+    } catch (e) {
+    }
+});
 
 namespace {
 
@@ -21,6 +32,7 @@ struct App {
     std::unique_ptr<strata::Engine> engine;
     std::unique_ptr<play::Cottage> cottage;
     double last = 0;
+    Milestones milestones;
     std::string json;
 };
 
@@ -33,6 +45,7 @@ void frame(void*) {
     const double now = emscripten_get_now() / 1000.0;
     g->cottage->frame(now - g->last);
     g->last = now;
+    g->milestones.watch(milestonesReached(g->cottage->game()), [](const char* id) { arcadeReached(id); });
     g->engine->present();
 }
 
