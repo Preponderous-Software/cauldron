@@ -60,7 +60,7 @@ endif()
 # cauldron.html + .js + .wasm.
 if(CAULDRON_WEB)
   include(FetchContent)
-  set(CAULDRON_STRATA_REF "d1e149e0b99fefb70c589fc0074a3466660156b7" CACHE STRING "Strata git ref (a full commit SHA)")
+  set(CAULDRON_STRATA_REF "32f27c4900e732b3ce0be4c27884078c74f8d213" CACHE STRING "Strata git ref (a full commit SHA)")
   set(STRATA_BUILD_TESTS OFF CACHE BOOL "" FORCE)
   set(STRATA_BUILD_TOOLS OFF CACHE BOOL "" FORCE)
   set(STRATA_BUILD_EXAMPLES OFF CACHE BOOL "" FORCE)
